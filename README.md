@@ -12,7 +12,7 @@ Raw Bot-IoT CSVs (4 partitions, 3.67M rows)
 ▼  preprocess.py (Pandas + sed sanitization)
 Cleaned Headerless CSV (3,668,522 rows × 36 cols)
 │
-▼  HDFS Storage (/user/ikki/bot-iot/clean/)
+▼  HDFS Storage (/user/$USER/bot-iot/clean/)
 Dataset Descriptor (.info) via Apache Mahout Describe
 │
 ▼  PySpark MLlib on YARN (train_rf.py)
@@ -74,9 +74,9 @@ sed -i 's/ /_/g' ./clean/bot-iot_clean.csv
 Configured single-node Hadoop (`core-site.xml`, `hdfs-site.xml`, and `yarn-site.xml`) and uploaded the sanitized dataset to HDFS:
 
 ```bash
-hdfs dfs -mkdir -p /user/ikki/bot-iot/clean
-hdfs dfs -put ./clean/bot-iot_clean.csv /user/ikki/bot-iot/clean/
-hdfs dfs -ls /user/ikki/bot-iot/clean
+hdfs dfs -mkdir -p /user$USER//bot-iot/clean
+hdfs dfs -put ./clean/bot-iot_clean.csv /user/$USER/bot-iot/clean/
+hdfs dfs -ls /user/$USER/bot-iot/clean
 
 ```
 
@@ -114,7 +114,7 @@ export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
 
 ```
 
-* **Saved Model Artifact:** `hdfs:///user/ikki/bot-iot/model/spark_rf`
+* **Saved Model Artifact:** `hdfs:///user/$USER/bot-iot/model/spark_rf`
 
 ---
 
