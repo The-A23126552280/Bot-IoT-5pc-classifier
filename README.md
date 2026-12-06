@@ -6,6 +6,7 @@ An end-to-end Big Data pipeline for distributed preprocessing, schema descriptio
 
 ## Architecture & Workflow
 
+```text
 Raw Bot-IoT CSVs (4 partitions, 3.67M rows)
 │
 ▼  preprocess.py (Pandas + sed sanitization)
@@ -19,6 +20,7 @@ Trained Random Forest PipelineModel (HDFS)
 │
 ▼  FastAPI + Web UI (app.py & index.html)
 Real-Time Network Flow Threat Classification
+```
 
 ---
 
